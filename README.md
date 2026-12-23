@@ -89,6 +89,8 @@ and the log.
 
 ## Development
 
+Requires Node.js 22 or newer (the test runner uses `node --test` with a glob).
+
 ```sh
 npm install
 npm test        # compiles and runs the resolver unit tests (node:test)
