@@ -1,0 +1,89 @@
+{
+  "name": "claude-config-dir-by-folder",
+  "displayName": "Claude Config Dir by Folder",
+  "description": "Pick the CLAUDE_CONFIG_DIR (Claude Code account) per workspace folder from a user-level path mapping, so new clones and worktrees use the right account automatically.",
+  "version": "0.1.0",
+  "publisher": "cbluth95",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cbluth95/claude-config-dir-by-folder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cbluth95/claude-config-dir-by-folder/issues"
+  },
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "anthropic",
+    "CLAUDE_CONFIG_DIR",
+    "multi-account"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Claude Config Dir by Folder",
+      "properties": {
+        "claudeConfigDirByFolder.mapping": {
+          "type": "object",
+          "scope": "machine",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "markdownDescription": "Map folder paths to the `CLAUDE_CONFIG_DIR` Claude Code should use there. A workspace folder at or below a key uses that directory; the longest matching key wins. Folders that match no key are left unchanged (default `~/.claude`). `~` and `${userHome}` are expanded.\n\nExample:\n```json\n{\n  \"/home/me/repos/client-abc\": \"/home/me/.claude-abc\",\n  \"/home/me/repos/client-xyz\": \"/home/me/.claude-xyz\"\n}\n```\n\nThis setting is user-level only so personal paths never end up in a shared repo."
+        },
+        "claudeConfigDirByFolder.applyToTerminals": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": true,
+          "markdownDescription": "Also set `CLAUDE_CONFIG_DIR` in new integrated terminals, so `claude` run from the terminal uses the same account as the Claude Code extension."
+        },
+        "claudeConfigDirByFolder.showStatusBarItem": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": true,
+          "description": "Show the resolved Claude config directory in the status bar."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "claudeConfigDirByFolder.showResolved",
+        "title": "Show Resolved Config Directory",
+        "category": "Claude Config Dir"
+      },
+      {
+        "command": "claudeConfigDirByFolder.addMapping",
+        "title": "Map Workspace Folder to a Config Directory...",
+        "category": "Claude Config Dir"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node --test \"out/test/**/*.test.js\"",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies --allow-star-activation"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.94.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
