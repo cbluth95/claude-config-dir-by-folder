@@ -13,7 +13,12 @@ let current: Resolution = { kind: 'none', matches: [] };
 let inheritedValue: string | undefined;
 let warnedAboutOverride = false;
 
-export function activate(context: vscode.ExtensionContext): void {
+/** Read-only API returned from `activate`, for tests and other extensions. */
+export interface ClaudeConfigDirApi {
+  getResolution(): Resolution;
+}
+
+export function activate(context: vscode.ExtensionContext): ClaudeConfigDirApi {
   inheritedValue = process.env[ENV_VAR];
   // Apply synchronously, before any await, so the Claude Code extension
   // (activated later on `onStartupFinished`) spawns the CLI with the variable set.
@@ -50,6 +55,8 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand(`${SECTION}.showResolved`, showResolved),
     vscode.commands.registerCommand(`${SECTION}.addMapping`, addMapping),
   );
+
+  return { getResolution: () => current };
 }
 
 export function deactivate(): void {
