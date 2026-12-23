@@ -89,10 +89,13 @@ and the log.
 
 ## Development
 
+Requires Node.js 22 or newer (the test runner uses `node --test` with a glob).
+
 ```sh
 npm install
-npm test        # compiles and runs the resolver unit tests (node:test)
-npm run package # builds a .vsix with vsce
+npm test                 # compiles and runs the resolver + wiring unit tests (node:test)
+npm run test:integration # launches a real VS Code and verifies the env var in the host and a terminal
+npm run package          # builds a .vsix with vsce
 ```
 
 Press <kbd>F5</kbd> in VS Code to launch an Extension Development Host.

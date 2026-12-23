@@ -13,7 +13,8 @@
     "url": "https://github.com/cbluth95/claude-config-dir-by-folder/issues"
   },
   "engines": {
-    "vscode": "^1.94.0"
+    "vscode": "^1.94.0",
+    "node": ">=22"
   },
   "categories": [
     "Other"
@@ -77,12 +78,14 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile",
     "test": "node --test \"out/test/**/*.test.js\"",
+    "test:integration": "npm run compile && node out/integration/runTests.js",
     "vscode:prepublish": "npm run compile",
     "package": "vsce package --no-dependencies --allow-star-activation"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
     "@types/vscode": "^1.94.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^3.2.0",
     "typescript": "^5.6.0"
   }
